@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\InputMsg.obj",
+            "outputs": [
+                "x64\\Debug\\InputMsg.h_E6A6F89487107FFD.ifc.dt.module.json",
+                "x64\\Debug\\InputMsg.h_E6A6F89487107FFD.ifc.dt.d.json",
+                "x64\\Debug\\InputMsg.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "C:\\Users\\as885\\Desktop\\CEF\\Flow++\\Flow++\\Background Process Window\\InputMsg.h",
+                    "source-path": "c:\\users\\as885\\desktop\\cef\\flow++\\flow++\\background process window\\inputmsg.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

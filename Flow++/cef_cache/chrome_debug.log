@@ -1,0 +1,3 @@
+[9180:9612:1115/100625.262:WARNING:chrome\browser\signin\account_consistency_mode_manager.cc:74] Desktop Identity Consistency cannot be enabled as no OAuth client ID and client secret have been configured.
+[18860:14092:1115/100640.636:WARNING:net\extras\sqlite\sqlite_persistent_store_backend_base.cc:181] Failed to post task from FlushAndNotifyInBackground@net\extras\sqlite\sqlite_persistent_store_backend_base.cc:231 to client_task_runner_.
+[18860:14092:1115/100640.636:WARNING:net\extras\sqlite\sqlite_persistent_store_backend_base.cc:181] Failed to post task from FlushAndNotifyInBackground@net\extras\sqlite\sqlite_persistent_store_backend_base.cc:231 to client_task_runner_.

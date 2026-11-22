@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Flow++/Flow++.vcxproj" Id="840fd1b3-204c-48db-97cc-b4f3379f017b" />
+</Solution>

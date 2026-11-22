@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Debug\\MasterHandlerVar.h.obj",
+            "outputs": [
+                "C:\\Users\\as885\\Desktop\\CEF\\Flow++\\Flow++\\Debug\\vc145.pdb",
+                "Debug\\",
+                "C:\\Users\\as885\\Desktop\\CEF\\Flow++\\Flow++\\Debug\\MasterHandlerVar.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "Backend\\Global Handlers\\MasterHandlerVar.h",
+                    "source-path": "c:\\users\\as885\\desktop\\cef\\flow++\\flow++\\backend\\global handlers\\masterhandlervar.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

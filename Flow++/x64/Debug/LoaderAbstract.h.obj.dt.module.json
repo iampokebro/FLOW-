@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\LoaderAbstract.obj",
+            "outputs": [
+                "x64\\Debug\\LoaderAbstract.h.obj.dt.module.json",
+                "x64\\Debug\\LoaderAbstract.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

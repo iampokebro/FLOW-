@@ -1,0 +1,35 @@
+﻿  Scanning sources for module dependencies...
+  main.cpp
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DataManager.h(6,51): warning C4067: unexpected tokens following preprocessor directive - expected a newline
+  (compiling source file 'main.cpp')
+  
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\Global Handlers\HandlerSmartFunction.h(8,50): warning C4067: unexpected tokens following preprocessor directive - expected a newline
+  (compiling source file 'main.cpp')
+  
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\Cores\SmartFunction\StringParser.h(14,33): warning C4267: '=': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'main.cpp')
+  
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\Cores\SmartFunction\StringParser.h(17,24): warning C4267: 'initializing': conversion from 'size_t' to 'unsigned int', possible loss of data
+  (compiling source file 'main.cpp')
+  
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(45,20): warning C4390: ';': empty controlled statement found; is this the intent?
+  (compiling source file 'main.cpp')
+  
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(150,89): warning C4244: 'argument': conversion from 'float' to 'const _Elem', possible loss of data
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(150,89): warning C4244:         with
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(150,89): warning C4244:         [
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(150,89): warning C4244:             _Elem=char
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(150,89): warning C4244:         ]
+  (compiling source file 'main.cpp')
+  
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(151,90): warning C4244: 'argument': conversion from 'double' to 'const _Elem', possible loss of data
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(151,90): warning C4244:         with
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(151,90): warning C4244:         [
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(151,90): warning C4244:             _Elem=char
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(151,90): warning C4244:         ]
+  (compiling source file 'main.cpp')
+  
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DataManager.h(13,56): warning C4067: unexpected tokens following preprocessor directive - expected a newline
+  (compiling source file 'main.cpp')
+  
+  Flow++.vcxproj -> C:\Users\as885\Desktop\CEF\Flow++\x64\Debug\Flow++.exe
