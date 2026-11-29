@@ -1,7 +1,4 @@
 # Visual Studio build outputs and caches
-[Dd]ebug/
-[Rr]elease/
-x64/
 x86/
 [Bb]in/
 [Oo]bj/
@@ -25,6 +22,14 @@ out/
 *.VC.opendb
 *.aps
 
+*.exe
+*.pak
+*.dll
+.pdb
+*.log
+*.dat
+*.bin
+
 # NuGet / package managers (common with WebView2, CefSharp, etc.)
 packages/
 [Nn]ode_modules/
@@ -39,3 +44,5 @@ bin/
 lib/
 libexec/
 share/
+locales/
+
