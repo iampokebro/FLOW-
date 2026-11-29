@@ -11,7 +11,12 @@
 
 using namespace std::literals;
 
-std::string APath = "/../../Flow++/Backend/Functionlity/ManagerVariable/ManagerVariable.h";
+std::string cpath = std::filesystem::current_path().string();
+
+std::vector<std::string> APath = 
+    { "\"" + cpath + "/../../Flow++/Backend/Functionlity/ManagerVariable/ManagerVariable.h\"",
+        "<cstring>"
+    };
 
 ///started at 11/11/2026 DD/MM/YYYY
 ///ended at 13/11/2026 DD/MM/YY
@@ -71,11 +76,10 @@ public:
 
     //Now Parameter are known so storing it in Local ManagerVariable
     void initManagerVar() {
-        Local->Handler.clear();
         for (ImportData ID : ImportDataS) {
             auto it = Local->Handler.find(ID.name);
             if (it != Local->Handler.end()) continue;
-
+            
             Var V{};
             V.type = ID.type;
             Local->Handler[ID.name] = V;
@@ -101,10 +105,10 @@ private://today i have to do something about fly compilation
     void parseFn() {
         size_t start = 0;
         size_t last = 0;
-        Code = "ManagerVariable* Global = reinterpret_cast<ManagerVariable*>(" + std::to_string(reinterpret_cast<uintptr_t>(&Global)) + ");\n" +
+        /*Code = "ManagerVariable* Global = reinterpret_cast<ManagerVariable*>(" + std::to_string(reinterpret_cast<uintptr_t>(&Global)) + ");\n" +
             "ManagerVariable** LocalSlot = reinterpret_cast<ManagerVariable**>(" + std::to_string(reinterpret_cast<uintptr_t>(&Local)) + ");\n" +
             "ManagerVariable* Local = *LocalSlot;\n" +
-            Code;
+            Code;*/
 
         while (true) {
             last = findVar(Code, start);
@@ -115,9 +119,9 @@ private://today i have to do something about fly compilation
 
             std::string rept = "";
 
-            if (type == "%") rept = "Local->setC(\"" + var + "\");\n" + "*Local = ";
-            else if(type == "$") rept = "Global->setC(\"" + var + "\");\n" + "*Global = ";
-            else if (type == "@") rept = "Local->setC(\"Return\");\n" + "*Local = "s;
+            if (type == "%") rept = "Local.setC(\"" + var + "\");\n Local ";
+            else if(type == "$") rept = "Global.setC(\"" + var + "\");\n Global ";
+            else if (type == "@") rept = "Local.setC(\"Return\");\n Local = ";
             
 
             if (!rept.empty()) {
@@ -129,12 +133,23 @@ private://today i have to do something about fly compilation
     }
 
     void convertFn() {
-        //std::cout << std::filesystem::current_path().string() + APath << "\n";
-        Code = "#include \"" + std::filesystem::current_path().string() + APath + 
-            "\"\n" + 
-            " extern \"C\" __declspec(dllexport) void " + FuncName + "(){ \n " + Code + "  \n}";
-    }
+        std::string header;
+        for (const std::string& P : APath) {
+            if (!P.empty() && (P.front() == '"' || P.front() == '<')) {
+                header += "#include " + P + "\n";
+            }
+            else {
+                header += "#include \"" + P + "\"\n";
+            }
+        }
 
+        Code = header +
+            "extern \"C\" __declspec(dllexport) void " + FuncName +
+            "(ManagerVariableR* Local) {\n" +
+            Code +
+            "\n}";
+    }
+     
 public:
     ///Future Developer,
     ///mode = 0 fast mode, where function is skipped completely
@@ -149,7 +164,7 @@ public:
 
     void FnCompile(uint8_t mode = 1) {
         ///above Local And Global Varaible needs to be declaread to curretly execute the function soo i need to make some changes in function rather then doing it with problem
-        setReturn(retType);
+        parseImport();
         parseFn();
         convertFn();
     }

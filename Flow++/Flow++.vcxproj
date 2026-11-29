@@ -42,13 +42,13 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>ClangCL</PlatformToolset>
     <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v145</PlatformToolset>
+    <PlatformToolset>ClangCL</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
@@ -112,13 +112,13 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp23</LanguageStandard>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
-      <AdditionalIncludeDirectories>C:\Users\as885\Desktop\CEF\Flow++\Flow++\libclang-msvc\include;C:\Users\as885\Desktop\CEF\Flow++\Flow++\CEF;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\as885\Desktop\CEF\Flow++\Flow++\LLVM_DIR\include;C:\Users\as885\Desktop\CEF\Flow++\Flow++\CEF_ROOT;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <DisableSpecificWarnings>4146;%(DisableSpecificWarnings)</DisableSpecificWarnings>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\Users\as885\Desktop\CEF\Flow++\Flow++\libclang-msvc\lib;C:\Users\as885\Desktop\CEF\Flow++\Flow++\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>C:\Users\as885\Desktop\CEF\Flow++\Flow++\LLVM_DIR\lib;C:\Users\as885\Desktop\CEF\Flow++\Flow++\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>libcef.lib;
 libcef_dll_wrapper.lib;
 user32.lib;
@@ -144,12 +144,12 @@ uuid.lib;libclang.lib</AdditionalDependencies>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp23</LanguageStandard>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
-      <AdditionalIncludeDirectories>C:\Users\as885\Desktop\CEF\Flow++\Flow++\libclang-msvc\include;C:\Users\as885\Desktop\CEF\Flow++\Flow++\CEF;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\as885\Desktop\CEF\Flow++\Flow++\LLVM_DIR\include;C:\Users\as885\Desktop\CEF\Flow++\Flow++\CEF_ROOT;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\Users\as885\Desktop\CEF\Flow++\Flow++\libclang-msvc\lib;C:\Users\as885\Desktop\CEF\Flow++\Flow++\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>C:\Users\as885\Desktop\CEF\Flow++\Flow++\LLVM_DIR\lib;C:\Users\as885\Desktop\CEF\Flow++\Flow++\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>libcef.lib;
 libcef_dll_wrapper.lib;
 user32.lib;
@@ -168,7 +168,7 @@ uuid.lib;libclang.lib</AdditionalDependencies>
   <ItemGroup>
     <ClCompile Include="Backend\Externals\Global Base\G1.hpp" />
     <ClCompile Include="Backend\Global Handlers\HandlerMasterFunction.cpp" />
-    <ClCompile Include="Backend\Global Handlers\MasterHandlerVar.h" />
+    <ClInclude Include="Backend\Global Handlers\MasterHandlerVar.h" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>

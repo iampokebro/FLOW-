@@ -8,6 +8,7 @@
 
 void Global(HandlerMasterFunction& mhf) {
 	mhf.addHandler("Global");
+	mhf.addHandler("FUNCTION");
 
 	ManagerBase &Handler = mhf.Handler["Global"];
 

@@ -52,7 +52,7 @@ public:
 
         // 3. Construct the compiler command line execution string
         // e.g., "C:\path\to\clang++.exe" -shared -O3 temp.cpp -o output.dll
-        std::string command = clangBinaryPath + " -std=c++20 -shared -O3 " + tempSrcPath + " -o " + outputDllPath;
+        std::string command = clangBinaryPath + " -std=c++23 -shared -O3 " + tempSrcPath + " -o " + outputDllPath;
         
         // 4. Execute the compilation process
         int result = std::system(command.c_str());
@@ -69,7 +69,7 @@ public:
     }
 
     bool compileFunction(ManagerBase& MB, std::string& FnName, std::string& GroupName, std::string& sourceCode) {
-        typedef void (*fn)();
+        typedef void (*fn)(ManagerVariableR* Local);
 
         int id = ++s_compilationCounter;
         std::string libPath = DllFolder + GroupName + "_" + std::to_string(id) + ".dll";

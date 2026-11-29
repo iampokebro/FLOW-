@@ -47,14 +47,19 @@ public:
 	}
 
 	void exeFunction(std::string& FuncName, uintptr_t LocalAddress, ManagerBase& MB, std::string& response) {
-
 		auto it = Handler.find(FuncName);
 		if (it == Handler.end()) return;
 
 		it->second.Local = reinterpret_cast<ManagerVariable*>(LocalAddress);
+
 		it->second.initManagerVar();
 
-		response = anyToString(MB.Execute(FuncName, {}));
+		ManagerVariableR* Local = new ManagerVariableR();
+		Local->Handler["New"] = Var{};
+
+		MB.Execute(FuncName, { Local });
+		delete Local;/// Grand Promblem here
+		//response = it->second.Local->Handler["Return"].Int;
 		return;
 	}
 };

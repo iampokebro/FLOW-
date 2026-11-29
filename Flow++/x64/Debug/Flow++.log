@@ -1,35 +1,39 @@
-﻿  Scanning sources for module dependencies...
-  main.cpp
-C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DataManager.h(6,51): warning C4067: unexpected tokens following preprocessor directive - expected a newline
-  (compiling source file 'main.cpp')
-  
-C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\Global Handlers\HandlerSmartFunction.h(8,50): warning C4067: unexpected tokens following preprocessor directive - expected a newline
-  (compiling source file 'main.cpp')
-  
-C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\Cores\SmartFunction\StringParser.h(14,33): warning C4267: '=': conversion from 'size_t' to 'unsigned int', possible loss of data
-  (compiling source file 'main.cpp')
-  
-C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\Cores\SmartFunction\StringParser.h(17,24): warning C4267: 'initializing': conversion from 'size_t' to 'unsigned int', possible loss of data
-  (compiling source file 'main.cpp')
-  
-C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(45,20): warning C4390: ';': empty controlled statement found; is this the intent?
-  (compiling source file 'main.cpp')
-  
-C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(150,89): warning C4244: 'argument': conversion from 'float' to 'const _Elem', possible loss of data
-C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(150,89): warning C4244:         with
-C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(150,89): warning C4244:         [
-C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(150,89): warning C4244:             _Elem=char
-C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(150,89): warning C4244:         ]
-  (compiling source file 'main.cpp')
-  
-C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(151,90): warning C4244: 'argument': conversion from 'double' to 'const _Elem', possible loss of data
-C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(151,90): warning C4244:         with
-C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(151,90): warning C4244:         [
-C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(151,90): warning C4244:             _Elem=char
-C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DefinationMaster.h(151,90): warning C4244:         ]
-  (compiling source file 'main.cpp')
-  
-C:\Users\as885\Desktop\CEF\Flow++\Flow++\Backend\DataManager.h(13,56): warning C4067: unexpected tokens following preprocessor directive - expected a newline
-  (compiling source file 'main.cpp')
-  
+﻿  In file included from main.cpp:15:
+  In file included from .\Background Process Window/CefSystem.hpp:11:
+  In file included from .\Background Process Window\CefHandlers/QuerryHandler/QuerryHandler.h:22:
+.\Background Process Window\CefHandlers/QuerryHandler\../../../Backend/DataManager.h(6,51): warning : extra tokens at end of #include directive [-Wextra-tokens]
+  In file included from main.cpp:15:
+  In file included from .\Background Process Window/CefSystem.hpp:11:
+  In file included from .\Background Process Window\CefHandlers/QuerryHandler/QuerryHandler.h:22:
+  In file included from .\Background Process Window\CefHandlers/QuerryHandler\../../../Backend/DataManager.h:8:
+.\Background Process Window\CefHandlers/QuerryHandler\../../../Backend\Global Handlers/HandlerSmartFunction.h(8,50): warning : extra tokens at end of #include directive [-Wextra-tokens]
+  In file included from main.cpp:15:
+  In file included from .\Background Process Window/CefSystem.hpp:11:
+  In file included from .\Background Process Window\CefHandlers/QuerryHandler/QuerryHandler.h:22:
+  In file included from .\Background Process Window\CefHandlers/QuerryHandler\../../../Backend/DataManager.h:8:
+  In file included from .\Background Process Window\CefHandlers/QuerryHandler\../../../Backend\Global Handlers/HandlerSmartFunction.h:8:
+  In file included from .\Background Process Window\CefHandlers/QuerryHandler\../../../Backend\Global Handlers\../Cores/SmartFunction/SmartFunction.h:10:
+.\Background Process Window\CefHandlers/QuerryHandler\../../../Backend\Global Handlers\../Cores/SmartFunction\StringParser.h(15,14): warning : result of comparison of constant 18446744073709551615 with expression of type 'unsigned int' is always false [-Wtautological-constant-out-of-range-compare]
+.\Background Process Window\CefHandlers/QuerryHandler\../../../Backend\Global Handlers\../Cores/SmartFunction\StringParser.h(18,15): warning : result of comparison of constant 18446744073709551615 with expression of type 'unsigned int' is always false [-Wtautological-constant-out-of-range-compare]
+.\Background Process Window\CefHandlers/QuerryHandler\../../../Backend\Global Handlers\../Cores/SmartFunction\StringParser.h(28,14): warning : result of comparison of constant 18446744073709551615 with expression of type 'unsigned int' is always false [-Wtautological-constant-out-of-range-compare]
+.\Background Process Window\CefHandlers/QuerryHandler\../../../Backend\Global Handlers\../Cores/SmartFunction\StringParser.h(31,14): warning : result of comparison of constant 18446744073709551615 with expression of type 'unsigned int' is always false [-Wtautological-constant-out-of-range-compare]
+  In file included from main.cpp:15:
+  In file included from .\Background Process Window/CefSystem.hpp:11:
+  In file included from .\Background Process Window\CefHandlers/QuerryHandler/QuerryHandler.h:22:
+.\Background Process Window\CefHandlers/QuerryHandler\../../../Backend/DataManager.h(13,56): warning : extra tokens at end of #include directive [-Wextra-tokens]
+  In file included from main.cpp:15:
+  In file included from .\Background Process Window/CefSystem.hpp:11:
+.\Background Process Window\CefHandlers/QuerryHandler/QuerryHandler.h(33,14): warning : 'Open' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\CEF\include/cef_resource_handler.h(100,16): message : overridden virtual function is here
+  In file included from main.cpp:15:
+  In file included from .\Background Process Window/CefSystem.hpp:11:
+.\Background Process Window\CefHandlers/QuerryHandler/QuerryHandler.h(52,14): warning : 'GetResponseHeaders' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\CEF\include/cef_resource_handler.h(138,16): message : overridden virtual function is here
+  In file included from main.cpp:15:
+  In file included from .\Background Process Window/CefSystem.hpp:11:
+.\Background Process Window\CefHandlers/QuerryHandler/QuerryHandler.h(61,7): warning : 'Read' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+C:\Users\as885\Desktop\CEF\Flow++\Flow++\CEF\include/cef_resource_handler.h(173,16): message : overridden virtual function is here
+  In file included from main.cpp:15:
+  In file included from .\Background Process Window/CefSystem.hpp:11:
+.\Background Process Window\CefHandlers/QuerryHandler/QuerryHandler.h(30,10): warning : private field 'offset_' is not used [-Wunused-private-field]
   Flow++.vcxproj -> C:\Users\as885\Desktop\CEF\Flow++\x64\Debug\Flow++.exe

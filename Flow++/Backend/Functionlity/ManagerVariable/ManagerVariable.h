@@ -6,8 +6,15 @@
 #include <cstring>
 #include <cstdio>
 #include <type_traits>
+#include <memory>
+#include <future>
 
 #include "FunctionProviderVariable.h"
+
+struct ManagerVariableR {
+    std::string Root = "Root";
+    std::unordered_map<std::string, Var> Handler;
+};
 
 struct ManagerVariable {
 public:
@@ -18,15 +25,18 @@ public:
 
     std::string Root = "Return";
 
-    ManagerVariable(bool isGlobal = false, uint16_t ScopeId = 0)
-     : global(isGlobal), scopeId(ScopeId) {}
-
 public:
     void setC(std::string Name) {
         Root = Name;
     }
     template<typename T>
     void operator=(T val){
+        
+        if (Handler.find(Root) == Handler.end()) {
+            std::cerr << "No Variable Exisit " << Root << "\n";
+            return;
+        }
+
         Var &V = Handler[Root];
         uint8_t t = V.type;
 

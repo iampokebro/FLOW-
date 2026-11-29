@@ -32,22 +32,23 @@ inline void initSFunc(std::string& querry, std::string& respone, HandlerSmartFun
 	std::string Imports = ExtractPhrase(querry, "Import=");
 	std::string Code = ExtractPhrase(querry, "Code=");
 
-	Replace(Imports, "%0A", "\n");
-	Replace(Code, "%0A", "\n");
+	if (!Imports.empty()) {
+		Imports = CefURIDecode(Imports, true, static_cast<cef_uri_unescape_rule_t>(
+			UU_NORMAL | UU_SPACES |
+			UU_URL_SPECIAL_CHARS_EXCEPT_PATH_SEPARATORS |
+			UU_PATH_SEPARATORS
+			)).ToString();
+		Replace(Imports, "%0A", "\n");
+	}
 
-	if (!Imports.empty())
-	Imports = CefURIDecode(Imports, true, static_cast<cef_uri_unescape_rule_t>(
-		UU_NORMAL | UU_SPACES |
-		UU_URL_SPECIAL_CHARS_EXCEPT_PATH_SEPARATORS |
-		UU_PATH_SEPARATORS
-		)).ToString();
-	
-	if (!Code.empty());
-	Code = CefURIDecode(Code, true, static_cast<cef_uri_unescape_rule_t>(
-		UU_NORMAL | UU_SPACES |
-		UU_URL_SPECIAL_CHARS_EXCEPT_PATH_SEPARATORS |
-		UU_PATH_SEPARATORS
-		)).ToString();
+	if (!Code.empty()) {
+		Code = CefURIDecode(Code, true, static_cast<cef_uri_unescape_rule_t>(
+			UU_NORMAL | UU_SPACES |
+			UU_URL_SPECIAL_CHARS_EXCEPT_PATH_SEPARATORS |
+			UU_PATH_SEPARATORS
+			)).ToString();
+		Replace(Code, "%0A", "\n");
+	}
 
 	if (HSF.addFunction(FuncName, FuncGroup, retType, Imports, Code, HMF.getHandlerRef("FUNCTION"))) {
 		respone = "Successful";
@@ -58,10 +59,29 @@ inline void initSFunc(std::string& querry, std::string& respone, HandlerSmartFun
 ///"Call=sFunc&FName=Name&LAdress=uintptr_t"
 inline void exeSFunc(std::string& querry, std::string& respone, HandlerSmartFunction& HSF, HandlerMasterFunction& HMF) {
 	std::string FuncName = ExtractPhrase(querry, "FName=");
-	int LAdress = std::stoi(ExtractPhrase(querry, "LAdress="));
+	std::string ld = ExtractPhrase(querry, "LAdress=");
 
-	HSF.exeFunction(FuncName, static_cast<uintptr_t>(LAdress), HMF.getHandlerRef("FUNCTION"), respone);
-	return;
+
+	if (FuncName.empty() || ld.empty()) {
+		respone = "Missing FName or LAdress";
+		return;
+	}
+
+	uintptr_t LAdress = 0;
+	try {
+		LAdress = static_cast<uintptr_t>(std::stoull(ld));
+	}
+	catch (...) {
+		respone = "Invalid LAdress";
+		return;
+	}
+
+	if (LAdress == 0) {
+		respone = "Null LAdress";
+		return;
+	}
+
+	HSF.exeFunction(FuncName, LAdress, HMF.getHandlerRef("FUNCTION"), respone);
 }
 
 ///Call=lSpace&SName=Local1&CMD=C;
@@ -98,13 +118,14 @@ inline void LocalSpace(std::string& querry, std::string& response, HandlerMaster
 	else if (cmd == "P") {
 		auto it = HMV.Handler.find(sname);
 		if (it == HMV.Handler.end()) {
+			response = "fail";
 			return;
 		}
 
 		response = std::to_string( reinterpret_cast<uintptr_t>( &it->second ) );
 	}
 
-	response = "Successful";
+	if (response.empty()) response = "Successful";
 }
 
 ///Call=lvSpace&SName=Local1&VName=Var1&CMD=C&Type=int&Val=4
