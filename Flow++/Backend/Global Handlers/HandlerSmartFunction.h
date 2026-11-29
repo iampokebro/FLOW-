@@ -54,12 +54,18 @@ public:
 
 		it->second.initManagerVar();
 
+		/*
 		ManagerVariableR* Local = new ManagerVariableR();
 		Local->Handler["New"] = Var{};
+		*/
+		
+		MB.Execute(FuncName, { it->second.Local });
 
+		/*
 		MB.Execute(FuncName, { Local });
-		delete Local;/// Grand Promblem here
+		delete Local;/// Grand Promblem here, after deletion of pointer it will crash
 		//response = it->second.Local->Handler["Return"].Int;
+		*/
 		return;
 	}
 };

@@ -69,7 +69,7 @@ public:
     }
 
     bool compileFunction(ManagerBase& MB, std::string& FnName, std::string& GroupName, std::string& sourceCode) {
-        typedef void (*fn)(ManagerVariableR* Local);
+        typedef void (*fn)(ManagerVariable* Local);
 
         int id = ++s_compilationCounter;
         std::string libPath = DllFolder + GroupName + "_" + std::to_string(id) + ".dll";

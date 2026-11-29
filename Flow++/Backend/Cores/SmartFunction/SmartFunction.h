@@ -119,9 +119,9 @@ private://today i have to do something about fly compilation
 
             std::string rept = "";
 
-            if (type == "%") rept = "Local.setC(\"" + var + "\");\n Local ";
-            else if(type == "$") rept = "Global.setC(\"" + var + "\");\n Global ";
-            else if (type == "@") rept = "Local.setC(\"Return\");\n Local = ";
+            if (type == "%") rept = "Local->setC(\"" + var + "\");\n *Local ";
+            else if(type == "$") rept = "Global->setC(\"" + var + "\");\n *Global ";
+            else if (type == "@") rept = "Local->setC(\"Return\");\n *Local = ";
             
 
             if (!rept.empty()) {
@@ -145,7 +145,7 @@ private://today i have to do something about fly compilation
 
         Code = header +
             "extern \"C\" __declspec(dllexport) void " + FuncName +
-            "(ManagerVariableR* Local) {\n" +
+            "(ManagerVariable* Local) {\n" +
             Code +
             "\n}";
     }
