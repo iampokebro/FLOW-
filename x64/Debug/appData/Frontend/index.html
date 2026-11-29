@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flow++ Node Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Floating HUD Toolbar -->
+    <div class="hud-toolbar">
+        <div class="brand">FLOW<span>++</span></div>
+        <div class="divider"></div>
+        <button class="btn-add" id="addNodeBtn">+ Initializer Node</button>
+        <button class="btn-search-trigger" id="openSearchBtn">
+            Search AST <kbd>Space</kbd>
+        </button>
+        <div class="canvas-hint" id="canvasStatus">Drag background to pan • Drag headers to move</div>
+    </div>
+
+    <!-- Open Spatial Workspace -->
+    <div class="viewport" id="viewport">
+        <div class="world-canvas" id="worldCanvas"></div>
+    </div>
+
+    <!-- Spacebar Search Palette -->
+    <div class="search-overlay hidden" id="searchOverlay">
+        <div class="search-modal" id="searchModal">
+            <div class="search-header">
+                <span class="search-icon">⌕</span>
+                <input type="text" id="searchInput" placeholder="Search functions by name or kind..." autocomplete="off">
+                <kbd class="esc-hint">ESC</kbd>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>
