@@ -1,4 +1,41 @@
+# Visual Studio build outputs and caches
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
 out/
-*.obj
-*.pdb
+.vs/
+*.user
+*.userosscffile
+*.suo
+*.sln.docstates
+
+# C++ / native build artifacts
 *.ilk
+*.exp
+*.lib
+*.pdb
+*.tlog
+*.lastbuildstate
+*.ipch
+*.db
+*.VC.db
+*.VC.opendb
+*.aps
+
+# NuGet / package managers (common with WebView2, CefSharp, etc.)
+packages/
+[Nn]ode_modules/
+
+# Downloaded Chromium / WebView2 runtimes or cache folders
+WebView2/
+*.webview2
+cef_cache/
+GPUCache/
+include/
+bin/
+lib/
+libexec/
+share/
