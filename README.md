@@ -9,8 +9,16 @@ current version is only programmable with non executable c++ function,
 
 How to Run ->
 1.download libclang that support c++ 23+ extract it and copy all the internal files and folder to paste in ..Flow++\Flow++\LLVM_DIR
+
 2.download NANO CEF extract it, and build it by Visual Studio found in ..\cef\build, put include in ..\Flow++\Flow++\CEF_ROOT,
+
   all the lib found in cef folder to ..\Flow++\Flow++\lib
+  
   copy all the release in cef folder to paste it on exe folder ..\Flow++\x64\Debug
+  
 3. add libclang bin to enviorment varaible on windows,
+   
     remember to create a folder name cef_chace on Flow++ folder
+
+
+you skip that x64/Debug file but Remeber to copy the appData File
